@@ -17,3 +17,18 @@ ssh-copy-id -i ~/.ssh/id_rsa.pub username@serverip
 ```
 ssh-copy-id -i ~/.ssh/id_rsa.pub "-p 998 username@serverip"
 ```
+
+**0x04 验证与修复** 
+添加成功后重新连接，检查是否已经使用公钥认证（只要不再提示输入密码就可以登陆，那就表示公钥验证成功）。
+如果更新了个人的ssh密钥对，导致ssh认证失败：`Agent admitted failure to sign using the key` 重新注册一下自己的私钥即可解决：
+```
+ssh-add ~/.ssh/id_rsa
+```
+
+**0x05 禁用root登录及密码验证** 
+在修改服务器sshd配置前，需要确保使用个人密钥可以成功登录（不然当我们禁用密码登录，密钥登录又失败时，会死得很惨的……）
+```
+vi /etc/ssh/sshd_config
+PermitRootLogin no
+PasswordAuthentication no
+```
